@@ -13,33 +13,42 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fira+Code:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Lora:wght@500;600;700&family=Manrope:wght@600;700;800&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Nunito+Sans:wght@400;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@500;600;700&family=Sora:wght@600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./styles/base.css" />
   <link rel="stylesheet" href="./styles/design-editorial.css" />
   <link rel="stylesheet" href="./styles/design-estudio.css" />
   <link rel="stylesheet" href="./styles/design-noturno.css" />
+  <link rel="stylesheet" href="./styles/designs-extra.css" />
 </head>
 <body data-design="editorial">
-  <!-- Barra Seletora das 3 Opções de UX e UI -->
+  <!-- Barra Seletora das 13 Opções de UX e UI -->
   <nav class="design-switcher-bar" aria-label="Escolher opção de design UX e UI">
     <div class="design-switcher-inner">
-      <div class="switcher-label">
-        <span>Design UX/UI</span>
-      </div>
-      <div class="switcher-pills" role="group" aria-label="Opções de design">
-        <button type="button" id="design-btn-editorial" class="design-option-btn" data-design-option="editorial" aria-pressed="true">
-          <span class="design-swatch design-swatch--editorial" aria-hidden="true"></span>
-          1 · Editorial Financeiro
-        </button>
-        <button type="button" id="design-btn-estudio" class="design-option-btn" data-design-option="estudio" aria-pressed="false">
-          <span class="design-swatch design-swatch--estudio" aria-hidden="true"></span>
-          2 · Estúdio Tátil
-        </button>
-        <button type="button" id="design-btn-noturno" class="design-option-btn" data-design-option="noturno" aria-pressed="false">
-          <span class="design-swatch design-swatch--noturno" aria-hidden="true"></span>
-          3 · Ateliê Noturno
-        </button>
+      <div class="switcher-controls">
+        <label for="design-select" class="switcher-label">Design UX/UI</label>
+        <select id="design-select" class="design-select" aria-label="Selecionar uma das 13 opções de UX e UI">
+          <optgroup label="Opções iniciais (01–03)">
+            <option value="editorial">01 · Editorial Financeiro (Claro · Fraunces)</option>
+            <option value="estudio">02 · Estúdio Tátil (Claro · Plus Jakarta)</option>
+            <option value="noturno">03 · Ateliê Noturno (Escuro · Space Grotesk)</option>
+          </optgroup>
+          <optgroup label="10 Novas Opções (04–13)">
+            <option value="suico">04 · Suíço Internacional (Matriz · Archivo)</option>
+            <option value="botanico">05 · Caderno Botânico (Calmo · Lora)</option>
+            <option value="baralho">06 · Baralho de Oportunidades (Swipe · Bricolage)</option>
+            <option value="bussola">07 · Bússola de Decisão (Quadrante 2×2 · Outfit)</option>
+            <option value="papelaria">08 · Café &amp; Papelaria (Neo-Brutal · Space Grotesk)</option>
+            <option value="consultor">09 · Consultor Conversacional (Chat · Manrope)</option>
+            <option value="terminal">10 · Terminal Executivo (Escuro · JetBrains Mono)</option>
+            <option value="oceano">11 · Oceano Profundo (Kanban Escuro · Sora)</option>
+            <option value="revista">12 · Revista Brasileira (Top 3 · Newsreader)</option>
+            <option value="bolso">13 · App Nativo de Bolso (Mobile · Bottom Sheet)</option>
+          </optgroup>
+        </select>
+        <a href="./galeria.html" class="design-gallery-link" id="btn-open-gallery">
+          Ver galeria visual (13)
+        </a>
       </div>
       <span id="switcher-ux-hint" class="switcher-ux-hint">Relatório editorial + gaveta lateral</span>
     </div>
@@ -160,6 +169,28 @@
       <button type="button" id="btn-dock-download" class="btn btn-dock-ghost">Baixar .TXT</button>
     </div>
   </div>
+
+  <!-- Navegação Inferior Nativa (Opção 13 — App de Bolso) -->
+  <nav id="bolso-bottom-nav" class="bolso-bottom-nav" aria-label="Navegação rápida mobile">
+    <div class="bolso-bottom-nav-inner">
+      <button type="button" class="bolso-nav-btn" data-bolso-tab="all" aria-selected="true">
+        <span>Início</span>
+        <span style="font-family:var(--font-mono);font-size:10px;">60</span>
+      </button>
+      <button type="button" class="bolso-nav-btn" data-bolso-tab="online" aria-selected="false">
+        <span>Online</span>
+        <span style="font-family:var(--font-mono);font-size:10px;">30</span>
+      </button>
+      <button type="button" class="bolso-nav-btn" data-bolso-tab="offline" aria-selected="false">
+        <span>Off-line</span>
+        <span style="font-family:var(--font-mono);font-size:10px;">30</span>
+      </button>
+      <button type="button" class="bolso-nav-btn" data-bolso-tab="saved" aria-selected="false">
+        <span>Meu Plano</span>
+        <span id="bolso-saved-count" style="font-family:var(--font-mono);font-size:10px;">0</span>
+      </button>
+    </div>
+  </nav>
 
   <!-- Notificação Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

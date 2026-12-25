@@ -8,6 +8,7 @@
 
 import { QUICK_EXAMPLES, POPULAR_SKILLS } from './domains.js';
 import { generateMonetizationPlan, parseSkillsInput, normalizeText } from './engine.js';
+import { EXTRA_DESIGN_META, renderExtraDesignView, bindExtraDesignEvents } from './extra-designs.js';
 
 const STORAGE_KEYS = {
   design: 'virarenda_design_v1',
@@ -17,20 +18,21 @@ const STORAGE_KEYS = {
 
 const DESIGN_META = {
   editorial: {
-    name: 'Editorial Financeiro',
+    name: '01 · Editorial Financeiro',
     hint: 'Relatório guiado em lista editorial + gaveta lateral de 48h',
     themeColor: '#0D6A4E',
   },
   estudio: {
-    name: 'Estúdio Tátil',
+    name: '02 · Estúdio Tátil',
     hint: 'Grade escaneável de cartões + filtros rápidos + modal focado',
     themeColor: '#1D4ED8',
   },
   noturno: {
-    name: 'Ateliê Noturno',
+    name: '03 · Ateliê Noturno',
     hint: 'Painel dividido + Online vs. Off-line lado a lado + expansão inline',
     themeColor: '#0D1014',
   },
+  ...EXTRA_DESIGN_META,
 };
 
 const state = {
@@ -56,7 +58,9 @@ const state = {
 const els = {
   body: document.body,
   switcherHint: document.getElementById('switcher-ux-hint'),
-  designBtns: Array.from(document.querySelectorAll('[data-design-option]')),
+  designSelect: document.getElementById('design-select'),
+  bolsoNavBtns: Array.from(document.querySelectorAll('[data-bolso-tab]')),
+  bolsoSavedCount: document.getElementById('bolso-saved-count'),
   skillForm: document.getElementById('skill-form'),
   skillInputWrap: document.getElementById('skill-input-wrap'),
   skillTagsContainer: document.getElementById('skill-tags-container'),
@@ -151,10 +155,9 @@ function setDesign(designKey, announce = false) {
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', DESIGN_META[designKey].themeColor);
 
-  els.designBtns.forEach((btn) => {
-    const active = btn.dataset.designOption === designKey;
-    btn.setAttribute('aria-pressed', String(active));
-  });
+  if (els.designSelect) {
+    els.designSelect.value = designKey;
+  }
 
   if (state.activeDetailId && designKey === 'noturno') {
     closeDetailOverlay();
@@ -310,6 +313,10 @@ function updateSavedIndicators() {
   const saved = getSavedIdeas();
   const count = saved.length;
   els.headerSavedCount.textContent = String(count);
+  if (els.bolsoSavedCount) els.bolsoSavedCount.textContent = String(count);
+  els.bolsoNavBtns.forEach((btn) => {
+    btn.setAttribute('aria-selected', String(btn.dataset.bolsoTab === state.activeTab));
+  });
   els.planDockText.textContent =
     count === 1 ? '1 ideia salva no Meu Plano' : `${count} ideias salvas no Meu Plano`;
 
@@ -1075,8 +1082,19 @@ function renderResults() {
     els.resultsRoot.innerHTML = renderEditorialView(onlineList, offlineList, savedList);
   } else if (state.design === 'estudio') {
     els.resultsRoot.innerHTML = renderEstudioView(onlineList, offlineList, savedList);
-  } else {
+  } else if (state.design === 'noturno') {
     els.resultsRoot.innerHTML = renderNoturnoView(onlineList, offlineList, savedList);
+  } else {
+    const extraHtml = renderExtraDesignView(state.design, {
+      onlineList,
+      offlineList,
+      savedList,
+      state,
+      escapeHtml,
+      starIconSvg,
+      renderControlsHtml,
+    });
+    els.resultsRoot.innerHTML = extraHtml || renderEditorialView(onlineList, offlineList, savedList);
   }
 
   updateSavedIndicators();
@@ -1233,6 +1251,12 @@ function bindDynamicEvents() {
   if (dlSavedInline) {
     dlSavedInline.addEventListener('click', () => downloadTxt(true));
   }
+
+  bindExtraDesignEvents(els.resultsRoot, {
+    renderResults,
+    toggleSaveIdea,
+    showToast,
+  });
 }
 
 /* ---------- Static Event Wiring & Initialization ---------- */
@@ -1257,10 +1281,19 @@ function initQuickExamples() {
 }
 
 function initStaticListeners() {
-  // Design Switcher
-  els.designBtns.forEach((btn) => {
+  // Design Switcher Dropdown (13 opções)
+  if (els.designSelect) {
+    els.designSelect.addEventListener('change', (e) => {
+      setDesign(e.target.value, true);
+    });
+  }
+
+  // Navegação inferior da Opção 13 (App Nativo de Bolso)
+  els.bolsoNavBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      setDesign(btn.dataset.designOption, true);
+      state.activeTab = btn.dataset.bolsoTab;
+      renderResults();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
 
@@ -1413,9 +1446,9 @@ function bootstrap() {
   state.design = initialDesign;
   els.body.setAttribute('data-design', initialDesign);
   els.switcherHint.textContent = DESIGN_META[initialDesign].hint;
-  els.designBtns.forEach((btn) => {
-    btn.setAttribute('aria-pressed', String(btn.dataset.designOption === initialDesign));
-  });
+  if (els.designSelect) {
+    els.designSelect.value = initialDesign;
+  }
 
   runGeneration({ isDemo: state.isDemo, keepSaved: true });
 }

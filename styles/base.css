@@ -1058,7 +1058,9 @@ a:focus-visible {
   position: fixed;
   bottom: 18px;
   left: 50%;
-  transform: translateX(-50%) translateY(120%);
+  transform: translateX(-50%) translateY(200%);
+  opacity: 0;
+  pointer-events: none;
   z-index: 80;
   display: flex;
   align-items: center;
@@ -1068,12 +1070,14 @@ a:focus-visible {
   background: var(--accent);
   color: var(--accent-text);
   box-shadow: var(--shadow-lg);
-  transition: transform var(--transition-med);
+  transition: transform var(--transition-med), opacity var(--transition-med);
   max-width: calc(100vw - 24px);
 }
 
 .plan-dock.is-visible {
   transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .plan-dock-text {
