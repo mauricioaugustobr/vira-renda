@@ -1,0 +1,370 @@
+/* ==========================================================================
+   OPÇÃO 3: ATELIÊ NOTURNO
+   UI: Ônix arquitetônico (#0D1014), superfícies em camadas, esmeralda menta & cobre (SEM roxo)
+   UX: Split-view estratégico (Sidebar fixa + Comparação Online/Off-line lado a lado + Acordeão inline)
+   ========================================================================== */
+
+body[data-design='noturno'] {
+  --bg: #0d1014;
+  --surface: #141920;
+  --surface-alt: #1b222c;
+  --surface-hover: #202935;
+  --border: rgba(241, 245, 249, 0.09);
+  --border-strong: rgba(241, 245, 249, 0.17);
+  --text: #f1f4f8;
+  --text-secondary: #b0bac7;
+  --text-muted: #7f8b9a;
+  --online: #2dd4a0;
+  --online-soft: rgba(45, 212, 160, 0.11);
+  --online-border: rgba(45, 212, 160, 0.28);
+  --offline: #e2a253;
+  --offline-soft: rgba(226, 162, 83, 0.12);
+  --offline-border: rgba(226, 162, 83, 0.28);
+  --accent: #f1f4f8;
+  --accent-text: #0d1014;
+  --synergy-bg: rgba(226, 162, 83, 0.15);
+  --synergy-text: #f3c481;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.65);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --font-display: 'Space Grotesk', -apple-system, sans-serif;
+  --font-body: 'DM Sans', -apple-system, sans-serif;
+  --container-max: 1380px;
+}
+
+body[data-design='noturno'] .brand-mark {
+  background: var(--online);
+  color: #0d1014;
+}
+
+body[data-design='noturno'] .plan-count-badge {
+  background: var(--online);
+  color: #0d1014;
+}
+
+body[data-design='noturno'] .hero-kicker {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--offline);
+}
+
+body[data-design='noturno'] .composer-submit-btn {
+  background: var(--online);
+  border-color: var(--online);
+  color: #091310;
+}
+
+body[data-design='noturno'] .plan-dock .btn-dock-primary {
+  background: var(--online);
+  color: #091310;
+}
+
+body[data-design='noturno'] .plan-dock .btn-dock-ghost {
+  background: rgba(13, 16, 20, 0.14);
+  color: #0d1014;
+}
+
+body[data-design='noturno'] .fav-btn[aria-pressed='true'] {
+  color: #f3c481;
+}
+
+/* Split-View Workbench Layout */
+body[data-design='noturno'] .noturno-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  width: 100%;
+  max-width: 100%;
+}
+
+body[data-design='noturno'] .noturno-layout > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+body[data-design='noturno'] .noturno-sidebar {
+  position: sticky;
+  top: 66px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+body[data-design='noturno'] .sidebar-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+body[data-design='noturno'] .sidebar-panel-title {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+body[data-design='noturno'] .sidebar-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+body[data-design='noturno'] .sidebar-stat {
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+}
+
+body[data-design='noturno'] .sidebar-stat strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 1.1;
+}
+
+body[data-design='noturno'] .sidebar-stat span {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+body[data-design='noturno'] .sidebar-saved-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  margin-bottom: 12px;
+}
+
+body[data-design='noturno'] .sidebar-saved-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+body[data-design='noturno'] .sidebar-saved-remove {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1;
+  padding: 2px;
+}
+
+body[data-design='noturno'] .sidebar-saved-remove:hover {
+  color: var(--offline);
+}
+
+/* Side-by-Side Comparison Columns when tab === 'all' */
+body[data-design='noturno'] .noturno-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+  width: 100%;
+  max-width: 100%;
+}
+
+body[data-design='noturno'] .noturno-columns > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+body[data-design='noturno'] .noturno-columns--single {
+  grid-template-columns: 1fr;
+}
+
+/* Inline Expandable Accordion Row */
+body[data-design='noturno'] .noturno-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+body[data-design='noturno'] .noturno-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  overflow: hidden;
+  max-width: 100%;
+}
+
+body[data-design='noturno'] .noturno-item:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+body[data-design='noturno'] .noturno-item.is-expanded {
+  border-color: var(--online-border);
+  background: var(--surface);
+}
+
+body[data-design='noturno'] .noturno-item--offline.is-expanded {
+  border-color: var(--offline-border);
+}
+
+body[data-design='noturno'] .noturno-item-trigger {
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+}
+
+body[data-design='noturno'] .noturno-item-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+body[data-design='noturno'] .noturno-item-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+body[data-design='noturno'] .noturno-meta-tag {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+body[data-design='noturno'] .noturno-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body[data-design='noturno'] .noturno-chevron {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+body[data-design='noturno'] .noturno-item.is-expanded .noturno-chevron {
+  transform: rotate(180deg);
+  color: var(--text);
+}
+
+body[data-design='noturno'] .noturno-item-body {
+  display: none;
+  padding: 0 16px 16px 58px;
+  border-top: 1px solid var(--border);
+}
+
+body[data-design='noturno'] .noturno-item.is-expanded .noturno-item-body {
+  display: block;
+}
+
+body[data-design='noturno'] .noturno-inline-desc {
+  margin: 12px 0;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+body[data-design='noturno'] .noturno-inline-step {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--online-soft);
+  border: 1px solid var(--online-border);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+body[data-design='noturno'] .noturno-item--offline .noturno-inline-step {
+  background: var(--offline-soft);
+  border-color: var(--offline-border);
+}
+
+body[data-design='noturno'] .noturno-inline-step strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--online);
+}
+
+body[data-design='noturno'] .noturno-item--offline .noturno-inline-step strong {
+  color: var(--offline);
+}
+
+body[data-design='noturno'] .noturno-inline-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Fallback modal styling if opened */
+body[data-design='noturno'] .overlay-backdrop {
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+body[data-design='noturno'] .detail-panel {
+  width: min(580px, 100%);
+  max-height: 88vh;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+}
+
+@media (max-width: 1160px) {
+  body[data-design='noturno'] .noturno-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 920px) {
+  body[data-design='noturno'] .noturno-layout {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-design='noturno'] .noturno-sidebar {
+    position: static;
+  }
+
+  body[data-design='noturno'] .noturno-item-body {
+    padding-left: 16px;
+  }
+}

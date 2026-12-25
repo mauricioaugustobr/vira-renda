@@ -1,0 +1,200 @@
+/* ==========================================================================
+   OPÇÃO 1: EDITORIAL FINANCEIRO
+   UI: Papel creme (#F6F3EB), tinta grafite, Fraunces serif, esmeralda & terracota
+   UX: Relatório guiado em lista editorial numerada + Gaveta lateral (Slide-over Drawer)
+   ========================================================================== */
+
+body[data-design='editorial'] {
+  --bg: #f6f3eb;
+  --surface: #fffdf9;
+  --surface-alt: #ede7da;
+  --surface-hover: #f3eee2;
+  --border: #dcd4c3;
+  --border-strong: #c2b7a1;
+  --text: #171614;
+  --text-secondary: #4a463d;
+  --text-muted: #706a5e;
+  --online: #0d6a4e;
+  --online-soft: rgba(13, 106, 78, 0.09);
+  --online-border: rgba(13, 106, 78, 0.25);
+  --offline: #b54825;
+  --offline-soft: rgba(181, 72, 37, 0.09);
+  --offline-border: rgba(181, 72, 37, 0.25);
+  --accent: #171614;
+  --accent-text: #fffdf9;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --container-max: 980px;
+}
+
+body[data-design='editorial'] .hero-section {
+  padding-top: 10px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+body[data-design='editorial'] .hero-kicker {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--online);
+}
+
+body[data-design='editorial'] .hero-title {
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 35, 'opsz' 72;
+  letter-spacing: -0.03em;
+  max-width: 19ch;
+}
+
+body[data-design='editorial'] .metric-box {
+  background: transparent;
+  border: none;
+  border-top: 2px solid var(--border-strong);
+  border-radius: 0;
+  padding: 12px 4px 4px;
+}
+
+body[data-design='editorial'] .metric-value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+}
+
+/* Editorial Index List */
+body[data-design='editorial'] .ideas-list--editorial {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-strong);
+}
+
+body[data-design='editorial'] .editorial-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 16px;
+  padding: 18px 14px;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  transition: background-color var(--transition-fast);
+  cursor: pointer;
+}
+
+body[data-design='editorial'] .editorial-row:hover {
+  background: var(--surface);
+}
+
+body[data-design='editorial'] .editorial-row-num {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text-muted);
+  padding-top: 2px;
+}
+
+body[data-design='editorial'] .editorial-row--online:hover .editorial-row-num {
+  color: var(--online);
+}
+
+body[data-design='editorial'] .editorial-row--offline:hover .editorial-row-num {
+  color: var(--offline);
+}
+
+body[data-design='editorial'] .editorial-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+body[data-design='editorial'] .editorial-row-title {
+  margin: 0 0 5px;
+  font-family: var(--font-display);
+  font-size: 18.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+body[data-design='editorial'] .editorial-row-summary {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  max-width: 66ch;
+}
+
+body[data-design='editorial'] .editorial-row-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  min-width: 170px;
+}
+
+body[data-design='editorial'] .editorial-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body[data-design='editorial'] .editorial-open-link {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--online);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--online-soft);
+}
+
+body[data-design='editorial'] .editorial-row--offline .editorial-open-link {
+  color: var(--offline);
+  background: var(--offline-soft);
+}
+
+/* Right Slide-Over Dossier Drawer */
+body[data-design='editorial'] .overlay-backdrop {
+  justify-content: flex-end;
+  align-items: stretch;
+}
+
+body[data-design='editorial'] .detail-panel {
+  width: min(540px, 100vw);
+  height: 100%;
+  border-left: 1px solid var(--border);
+  transform: translateX(100%);
+  transition: transform var(--transition-med);
+}
+
+body[data-design='editorial'] .overlay-backdrop.is-open .detail-panel {
+  transform: translateX(0);
+}
+
+@media (max-width: 720px) {
+  body[data-design='editorial'] .editorial-row {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 10px;
+    padding: 15px 6px;
+  }
+
+  body[data-design='editorial'] .editorial-row-right {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-width: 0;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+}
